@@ -1,158 +1,361 @@
-# AI Agent with Tool Calling — OpenAI Agent SDK
+<div align="center">
 
-A working implementation of the assignment **"Building an AI Agent with Tool
-Calling Using OpenAI Agent SDK."** The agent can call four tools —
-calculator, weather, web search, and an order-status database lookup — and
-decides on its own which one to use for a given user request.
+# 🤖 AI Multi-Tool Agent
 
-## Project Structure
+### Intelligent AI Agent with Tool Calling using OpenAI Agent SDK
+
+Built with **Python**, **OpenAI Agent SDK**, **Google Gemini**, and **Function Calling**
+
+An AI-powered assistant capable of autonomously selecting and executing tools such as calculations, weather lookup, web search, and order tracking through modern tool-calling workflows.
+
+<p>
+
+<img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/OpenAI-Agent_SDK-412991?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/Tool-Calling-success?style=for-the-badge"/>
+
+<img src="https://img.shields.io/badge/Function-Calling-orange?style=for-the-badge"/>
+
+</p>
+
+</div>
+
+---
+
+# 🚀 Overview
+
+AI Multi-Tool Agent is an intelligent assistant built using the **OpenAI Agent SDK** that can dynamically choose and execute the appropriate tool based on a user's request.
+
+Instead of hardcoding workflows, the agent reasons about the user's intent, selects the most suitable tool, executes it, and generates a natural language response.
+
+The project demonstrates practical implementation of **Tool Calling**, **Function Calling**, and **Agentic AI** concepts using Google's Gemini API through the OpenAI-compatible interface.
+
+---
+
+# ✨ Features
+
+## 🧠 Intelligent Tool Selection
+
+The AI automatically decides which tool should be used without requiring manual routing.
+
+Supported tools include:
+
+- Calculator
+- Weather Lookup
+- Web Search
+- Order Status Lookup
+
+---
+
+## 🧮 Calculator Tool
+
+Supports:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+
+Example:
 
 ```
-agent_project/
-├── tools.py          # 4 tools: calculator, get_weather, web_search, check_order_status
-├── main.py            # Real agent built with the OpenAI Agent SDK (needs an API key)
-├── demo_offline.py     # Runs the same 6-step workflow with NO API key needed
+What is 25 × 18?
+```
+
+---
+
+## 🌤 Weather Tool
+
+Retrieve weather information for supported cities.
+
+Example:
+
+```
+What's the weather in Lahore?
+```
+
+---
+
+## 🌐 Web Search Tool
+
+Searches predefined knowledge and returns summarized answers.
+
+Example:
+
+```
+What is Tool Calling?
+```
+
+---
+
+## 📦 Order Status Tool
+
+Looks up order information from a mock database.
+
+Example:
+
+```
+Check order #1002
+```
+
+---
+
+# ⚡ Tool Calling Workflow
+
+```text
+          User Request
+                │
+                ▼
+        AI Agent (LLM)
+                │
+                ▼
+      Tool Selection Engine
+                │
+        ┌───────┼────────┐
+        │       │        │
+ Calculator Weather Search Orders
+        │       │        │
+        └───────┼────────┘
+                │
+                ▼
+         Tool Execution
+                │
+                ▼
+       Natural Language Response
+```
+
+---
+
+# 🏗 Architecture
+
+```text
+User
+
+│
+
+▼
+
+OpenAI Agent SDK
+
+│
+
+▼
+
+Gemini 2.5 Flash
+
+│
+
+▼
+
+Function Calling
+
+│
+
+▼
+
+Python Tools
+
+│
+
+▼
+
+Final Response
+```
+
+---
+
+# 🛠 Technology Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Language | Python 3.12 |
+| Agent Framework | OpenAI Agent SDK |
+| AI Model | Google Gemini 2.5 Flash |
+| Tool Calling | Function Tools |
+| Environment | Python-dotenv |
+| Interface | Streamlit / CLI |
+
+---
+
+# 📂 Project Structure
+
+```bash
+ai-multi-tool-agent/
+│
+├── main.py
+├── demo_offline.py
+├── tools.py
+├── config.py
 ├── requirements.txt
+├── .env.example
 └── README.md
 ```
 
-## How Tool Calling Works Here (the 6 steps)
+---
 
-1. **User Request** — e.g. "What is 25 multiplied by 18?"
-2. **Agent analyzes** the request using the LLM
-3. **Agent selects** the right tool (`calculator`, `get_weather`, `web_search`, or `check_order_status`)
-4. **Tool executes** the task in Python
-5. **Tool returns** the result to the agent
-6. **Agent generates** the final, natural-language response
+# 🚀 Getting Started
 
-## Setup
+## Clone Repository
 
 ```bash
+git clone https://github.com/abizaid24/AI-Multi-Tool-Agent.git
+
+cd AI-Multi-Tool-Agent
+```
+
+---
+
+## Create Virtual Environment
+
+### Windows
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+
+source .venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
+pip install --upgrade pip
+
 pip install -r requirements.txt
 ```
 
-## Option A — Run the real agent for FREE using your Gemini API key
+---
 
-The `openai-agents` SDK is built around the OpenAI client interface, but
-Google's Gemini API exposes an **OpenAI-compatible endpoint**, so you can
-point the SDK at Gemini instead of OpenAI and use your free Gemini key —
-no OpenAI billing needed.
+# 🔐 Configure Environment
 
-1. Get a free key at https://aistudio.google.com/apikey
-2. Set it as an environment variable (or put it in a `.env` file):
-   ```bash
-   export GEMINI_API_KEY="AIza..."
-   ```
-3. Run:
-   ```bash
-   python main.py
-   ```
+Create a `.env` file.
 
-`main.py` already has `USE_GEMINI = True` at the top, and wires the agent
-to Gemini like this:
+### Using Google Gemini (Recommended)
 
-```python
-from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel
-
-gemini_client = AsyncOpenAI(
-    api_key=os.getenv("GEMINI_API_KEY"),
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-)
-
-model = OpenAIChatCompletionsModel(
-    model="gemini-2.5-flash",
-    openai_client=gemini_client,
-)
-
-agent = Agent(
-    name="Multi-Tool Assistant",
-    instructions="Use the calculator tool whenever mathematical calculations are required...",
-    tools=[calculator, get_weather, web_search, check_order_status],
-    model=model,
-)
+```env
+GEMINI_API_KEY=your_api_key_here
 ```
 
-Everything else — tool definitions, `Runner.run_sync()`, the tool-calling
-workflow — is exactly the same as with OpenAI; only the `model=` wiring
-changes. Gemini 2.5 Flash fully supports function/tool calling, so the
-agent will still analyze the request, pick a tool, call it, and reply.
+---
 
-It then runs 4 example questions (one per tool) followed by an interactive
-chat loop.
+### Using OpenAI
 
-### Option A2 — Use OpenAI instead
-
-If you'd rather use a real OpenAI key, open `main.py` and set:
-```python
-USE_GEMINI = False
+```env
+OPENAI_API_KEY=your_api_key_here
 ```
-then:
+
+---
+
+# ▶️ Run Application
+
+## Gemini
+
 ```bash
-export OPENAI_API_KEY="sk-..."
 python main.py
 ```
 
-## Option B — Run the offline demo (no API key at all required)
+---
 
-If you just want to see and test the tool-selection logic without spending
-API credits, run:
+## Offline Demo
 
 ```bash
 python demo_offline.py
 ```
 
-Sample output:
+---
 
-```
-1. User Request      : What is 25 multiplied by 18?
-2. Agent analyzes request...
-3. Tool Selected     : calculator  (args: {'operation': 'multiply', 'a': 25.0, 'b': 18.0})
-4-5. Tool Result     : The result of 25.0 multiply 18.0 is 450.0
-6. Final Response    : Agent: The result of 25.0 multiply 18.0 is 450.0
-```
+# 🤖 Available Tools
 
-This mirrors the architecture diagram from the assignment:
+| Tool | Description |
+|------|-------------|
+| Calculator | Mathematical calculations |
+| Weather | Weather lookup |
+| Web Search | Information search |
+| Order Status | Mock database lookup |
 
-```
-User Request → Agent → Tool Selection → Execute Tool → Tool Result → Final Response
-```
+---
 
-## Tools Implemented
+# 📸 Screenshots
 
-| Tool                | Purpose                                    | Example trigger                     |
-|----------------------|---------------------------------------------|---------------------------------------|
-| `calculator`         | Add / subtract / multiply / divide          | "What is 25 × 18?"                    |
-| `get_weather`        | Look up weather for a city (mock data)      | "What's the weather in Lahore?"       |
-| `web_search`         | Return a short summary for a topic (mock)   | "What is tool calling?"               |
-| `check_order_status` | Look up an order in a mock database         | "Check the status of order 1002"      |
+Add screenshots here.
 
-The weather, search, and database tools use small in-memory mock data so the
-project runs without needing external API keys beyond OpenAI's. To make them
-real, replace the function bodies in `tools.py` with actual API calls (e.g.
-OpenWeatherMap for weather, a search API like Bing/Serper for search, or a
-real SQL/NoSQL query for the database tool) — the `@function_tool` decorator
-and agent wiring stay exactly the same.
+- Agent Chat
+- Tool Selection
+- Calculator
+- Weather Lookup
+- Search Results
+- Order Status
+- Terminal Output
 
-## Extending the Project
+---
 
-To add a new tool:
+# 🌟 Why This Project?
 
-```python
-@function_tool
-def send_email(to: str, subject: str, body: str) -> str:
-    """Send an email to a recipient."""
-    # your email-sending logic here
-    return f"Email sent to {to}"
-```
+This project demonstrates the core principles of **Agentic AI** by combining autonomous decision-making with dynamic function execution.
 
-Then add it to the agent's `tools=[...]` list in `main.py`. No other changes
-are needed — the SDK automatically exposes it to the model.
+Key engineering concepts include:
 
-## Learning Outcomes Covered
+- OpenAI Agent SDK
+- Function Calling
+- Tool Calling
+- Prompt Engineering
+- LLM Orchestration
+- AI Workflow Automation
 
-- ✅ Understanding the OpenAI Agent SDK (`Agent`, `Runner`, `function_tool`)
-- ✅ Explaining Tool Calling (see the 6-step workflow above)
-- ✅ Creating simple function tools (`tools.py`)
-- ✅ Integrating tools with an AI agent (`main.py`)
-- ✅ Building a basic AI automation workflow (multi-tool routing)
-- ✅ Applying tool calling to real-world scenarios (weather, search, orders, math)
+It serves as a practical example of building intelligent assistants capable of interacting with external tools and structured business logic.
+
+---
+
+# 🚀 Future Improvements
+
+- Real-Time Weather API
+- Live Web Search
+- SQL Database Integration
+- Email Tool
+- Calendar Scheduling Tool
+- Memory Support
+- Multi-Agent Collaboration
+- Voice Assistant
+- RAG Integration
+- Web Interface
+
+---
+
+# 📄 License
+
+Licensed under the MIT License.
+
+---
+
+# 👨‍💻 Author
+
+## Hafiz Abi Zaid
+
+**Python Backend Developer • FastAPI • Agentic AI**
+
+📧 **hafizabizaid@gmail.com**
+
+🌐 **https://github.com/abizaid24**
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project useful, consider giving it a Star!
+
+Building intelligent AI agents with Python, OpenAI Agent SDK & Google Gemini.
+
+</div>
